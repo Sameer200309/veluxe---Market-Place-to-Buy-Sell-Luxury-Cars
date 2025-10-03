@@ -1,0 +1,504 @@
+/* ---------------- Global Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #111;
+  line-height: 1.6;
+  background: #fff;
+}
+
+section {
+  padding: 4rem 0;
+}
+
+h2 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------------- Banner ---------------- */
+.banner {
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: left;
+}
+
+.banner-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55); /* dark overlay */
+  z-index: 2;
+}
+.banner-text {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 0px;
+}
+.banner-text .breadcrumb {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #aaa;
+}
+.banner-text .breadcrumb a {
+  color: #aaa;
+  text-decoration: none;
+}
+.banner-text .breadcrumb span {
+  color: #fff;
+  font-weight: 500;
+}
+.banner-text h1 {
+  margin: 0 0 10px;
+  font-size: 50px;
+  font-weight: 200;
+  color: #fff;
+}
+.banner-text p {
+  font-size: 20px;
+  color: #aaa;
+  font-weight: 200;
+}
+
+
+/* ---------------- Features ---------------- */
+.features {
+  background: #ffffff; /* light background */
+  padding: 2rem 4rem;
+}
+
+.features-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;  /* responsive */
+  gap: 2rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.feature img {
+  width: 40px;
+  height: auto;
+}
+
+.feature-text span {
+  display: block;
+  font-size: 0.95rem;
+  color: #545454;
+}
+
+.feature-text strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Divider between features */
+.divider {
+  width: 1px;
+  height: 40px;
+  background: #ccc;
+}
+
+/* ---------------- Why We Exist ---------------- */
+.why-we-exist {
+  background: #0b0b0b;   /* dark background */
+  color: #fff;
+  padding: 6rem 0rem;
+  position: relative;
+}
+
+.why-we-exist .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  justify-content: flex-start;  /* push content left */
+  align-items: flex-start;      /* keep aligned at top */
+  padding-right: 220px;         /* space for right column */
+}
+
+
+
+
+/* Left side (center content) */
+.why-we-exist .left {
+  max-width: 800px;
+  text-align: left;   /* changed */
+  margin: 0;          /* remove auto centering */
+}
+
+
+.why-we-exist .subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #aaa;
+}
+
+.why-we-exist .btn {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.why-we-exist .btn:hover {
+  background: #333;
+}
+
+/* Right side vertical stack */
+.why-we-exist .right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;   /* more breathing space */
+  width: 280px; /* wider like image 1 */
+}
+
+/* Each item row */
+.why-we-exist .item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: transparent; /* remove box background */
+  padding: 0;
+  border: none;
+  position: relative;
+}
+
+/* Circle icon background */
+.why-we-exist .item .icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #f6f6f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.why-we-exist .item img {
+  width: 50px;
+  height: 50px;
+  filter: brightness(0) invert(1); /* makes icon white */
+}
+
+
+/* Text beside icon */
+.why-we-exist .item .text h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  color: #fff9f9;
+}
+
+.why-we-exist .item .text p {
+  font-size: 0.9rem;
+  color: #5a5a5a;
+  margin: 0;
+}
+
+/* Divider line like image 1 */
+.why-we-exist .item:not(:last-child) {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1.5rem;
+}
+
+
+/* Responsive: stack vertically */
+@media (max-width: 900px) {
+  .why-we-exist .container {
+    padding-right: 0;
+    flex-direction: column;
+  }
+
+  .why-we-exist .right {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .why-we-exist .item {
+    flex: 1;
+  }
+
+  .why-we-exist .item::before {
+    display: none;
+  }
+}
+
+/* Eyebrow heading */
+.why-we-exist .eyebrow {
+  font-size: 30px;
+  font-weight: 200;
+  border-bottom: 1px solid #555;
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding-bottom: 0.3rem;
+  color: #fff;
+  text-align: left; /* force left align */
+}
+
+/* Main big heading */
+.why-we-exist h2 {
+  font-size: 2.2rem;
+  font-weight: 200;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+  text-align: left; /* changed from center */
+}
+
+/* Subtitle under heading */
+.why-we-exist .subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #aaa;
+  text-align: left; /* changed from center */
+}
+
+
+
+/* ---------------- How It Works ---------------- */
+.how-it-works {
+  background: #0E0C0D;
+  color: #fff;
+  text-align: center;
+  padding: 2rem 2rem;
+}
+
+.how-it-works .mini-title {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-weight: 200;
+}
+
+.how-it-works .main-title {
+  font-size: 2rem;
+  font-weight: 200;
+  margin-bottom: 1rem;
+}
+
+
+.how-it-works .subtitle {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+/* Cards Layout */
+.how-it-works .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.step {
+  background: #1A1A1A;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, background 0.3s ease;
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.step:hover {
+  transform: translateY(-6px);
+  background: #222;
+}
+
+.step img {
+  width: 50px;
+  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
+}
+
+.step h4 {
+  font-size: 1.1rem;
+  font-weight: 200;
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  font-size: 0.9rem;
+  color: #aaa;
+  line-height: 1.5;
+  max-width: 280px;
+  text-align: left;
+}
+
+/* Step Numbers */
+.step::after {
+  content: attr(data-step);
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  font-size: 3rem;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+
+
+
+.gallery {
+  text-align: center;
+}
+
+.gallery h2 {
+  font-weight: 200;
+}
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  max-width: 1000px;
+  margin: 2rem auto 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.8s ease-in-out; /* smooth slide */
+}
+
+.carousel img {
+  width: 100%;
+  height: 450px;
+  object-fit: contain; /* full image visible */
+  flex-shrink: 0;
+  background: #000; /* no flash */
+}
+
+
+
+
+/* ---------------- One Stop Shop ---------------- */
+.one-stop {
+  background: #000000;
+  text-align: center;
+  padding: 2rem 2rem;
+}
+
+.one-stop .main-title {
+  font-size: 3rem;
+  font-weight: 200;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+}
+
+.one-stop .main-title span {
+  color: #111;
+  font-weight: 700;
+}
+
+.one-stop .subtitle {
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Logo grid fixed 4x4 */
+.one-stop .logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 logos per row */
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+  align-items: center;
+  justify-items: center; /* center logos in grid cell */
+}
+
+.one-stop .logo-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.one-stop .logos img {
+  max-width: 100px;
+  height: auto;
+  filter: brightness(0) invert(1); /* turns logos white */
+  transition: transform 0.3s ease;
+}
+
+
+/* Main image */
+.one-stop .main-image img {
+  margin-top: 2rem;
+  max-width: 1000px;
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+

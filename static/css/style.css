@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background: #000;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+} /* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  background-color: #000;
+}
+.container {
+  max-width: 1200px; /* or 1400px */
+  margin: 0 auto; /* centers it */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative; /* needed for centered logo */
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 20px;
+  margin-right: 10px;
+}
+.hamburger div {
+  width: 28px;
+  height: 3px;
+  background: #fff;
+}
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo img {
+  height: 50px;
+}
+
+.navbar-right {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 2000;
+}
+
+.user-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+}
+
+#logoutBox {
+  display: none;
+  position: absolute;
+  top: 60px; /* appears below icon */
+  right: 0;
+  background: #171819;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  z-index: 3000;
+}
+
+.user-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Overlay Menu */
+.menu-overlay {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #000;
+  overflow-x: hidden;
+  transition: 0.5s;
+  z-index: 2000;
+}
+.menu-overlay.open {
+  width: 100%;
+}
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 40px;
+  cursor: pointer;
+  color: #fff;
+}
+.menu-content {
+  margin-top: 120px;
+  padding: 0px 60px;
+} /* Bigboytoyz style menu */
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 36px;
+  font-weight: 400;
+  padding: 25px 0;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+}
+
+
+
+.nav-link-shine {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #ffffff 20%,      /* bright white */
+    #8a8a8a 40%,      /* medium grey */
+    #ffffff 50%,      /* white highlight */
+    #8a8a8a 60%,      /* medium grey */
+    #ffffff 80%       /* bright white */
+  );
+  background-size: 200% 100%;
+  background-position: -100% 0;  /* start off left */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.menu-item span {
+  font-size: 14px;
+  color: #666;
+}
+.arrow {
+  font-size: 28px;
+  color: #fff;
+  transition: transform 0.3s;
+}
+.menu-item:hover .arrow {
+  transform: translateX(8px);
+  color: grey;
+} /* Dropdown under Cars / Inventory */
+.dropdown-content {
+  max-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  padding-left: 0; /* remove weird spacing */
+  background-color: #000; /* black background for dropdown */
+  border-left: 2px solid rgba(255, 255, 255, 0.05); /* subtle left line */
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+  opacity: 0;
+} /* Links inside dropdown */
+.dropdown-content a {
+  font-size: 18px;
+  color: #ffffff;
+  padding: 10px 20px; /* add padding for spacing */
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: color 0.3s ease, transform 0.3s ease, letter-spacing 0.3s ease;
+} /* Remove border for last item */
+.dropdown-content a:last-child {
+  border-bottom: none;
+} /* Hover effect */
+.dropdown-content a:hover {
+  color: #f7c600; /* luxury gold */
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.05); /* subtle hover highlight */
+} /* Active (open dropdown) */
+.dropdown.active .dropdown-content {
+  max-height: 500px; /* adjust to fit items */
+  opacity: 1;
+}
+
+.navbar {
+  padding: 0 0px !important;
+}

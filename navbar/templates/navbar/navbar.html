@@ -1,0 +1,148 @@
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+{% endblock %}
+
+{% block navbar %}
+<!-- Navbar -->
+<div class="navbar">
+  <div class="container">
+    <div class="navbar-left" onclick="openMenu()">
+      <div class="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <span>MENU</span>
+    </div>
+
+    <div class="logo">
+      <img src="{% static 'car/logo.jpeg' %}" alt="Logo" />
+    </div>
+
+    <!-- Only ONE navbar-right div -->
+    <div class="navbar-right">
+      {% if user.is_authenticated %}
+      <!-- Show selfie if uploaded, else fallback -->
+      {% if user.selfie %}
+      <img
+        src="{{ user.selfie.url }}"
+        alt="User"
+        class="user-icon"
+        id="profileIcon"
+        style="width: 30px; height: 30px; border-radius: 50%; cursor: pointer"
+      />
+      {% else %}
+      <img
+        src="{% static 'car/user-icon.png' %}"
+        alt="Default User"
+        class="user-icon"
+        id="profileIcon"
+        style="width: 30px; height: 30px; border-radius: 50%; cursor: pointer;"
+      />
+      {% endif %}
+      <!-- Hidden logout button -->
+      <div
+        id="logoutBox"
+        style="
+          display: none;
+          position: absolute;
+          background: #171819;
+          color: white;
+          padding: 5px 10px;
+          border-radius: 5px;
+        "
+      >
+        <a href="{% url 'logout' %}" style="color: white; text-decoration: none"
+          >Logout</a
+        >
+      </div>
+
+      <script>
+        const profileIcon = document.getElementById("profileIcon");
+        const logoutBox = document.getElementById("logoutBox");
+
+        profileIcon.addEventListener("click", () => {
+          logoutBox.style.display =
+            logoutBox.style.display === "none" ? "block" : "none";
+        });
+
+        document.addEventListener("click", function (event) {
+          if (
+            !profileIcon.contains(event.target) &&
+            !logoutBox.contains(event.target)
+          ) {
+            logoutBox.style.display = "none";
+          }
+        });
+      </script>
+
+      {% else %}
+      <a href="{% url 'register' %}" class="user-icon">
+        <i class="fa-solid fa-user"></i>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Overlay Menu -->
+  <div id="menuOverlay" class="menu-overlay">
+    <span class="close-btn" onclick="closeMenu()">&times;</span>
+    <div class="menu-content">
+      <div class="menu-item">
+        <a href="{% url 'home' %}" class="nav-link-shine">Home</a>
+        <span>{01}</span> <span class="arrow">→</span>
+      </div>
+      <div class="menu-item">
+        <a href="{% url 'collection' %}" class="nav-link-shine">Explore Collection</a>
+        <span>{02}</span> <span class="arrow">→</span>
+      </div>
+      <div class="menu-item">
+         <a href="{% url 'about' %}" class="nav-link-shine">Sell Your Car</a>
+         <span>{03}</span> <span class="arrow">→</span>
+      </div>
+      <div class="menu-item">
+         <a href="{% url 'services' %}" class="nav-link-shine">Services</a>
+         <span>{04}</span> <span class="arrow">→</span>
+      </div>
+      
+      <div class="menu-item">
+        <a href="{% url 'contact' %}" class="nav-link-shine">Contact / Visit Us</a>
+        <span>{05}</span> <span class="arrow">→</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openMenu() {
+    document.getElementById("menuOverlay").classList.add("open");
+  }
+  function closeMenu() {
+    document.getElementById("menuOverlay").classList.remove("open");
+  }
+  function toggleDropdown(el) {
+    el.classList.toggle("active");
+  }
+</script>
+
+
+<script>
+document.querySelectorAll('.nav-link-shine').forEach(link => {
+  let shineTween = gsap.to(link, {
+    backgroundPosition: "100% 0",  // left to right
+    duration: 1,
+    ease: "power2.inOut",
+    paused: true,
+  });
+
+  link.addEventListener('mouseenter', () => shineTween.play());
+  link.addEventListener('mouseleave', () => shineTween.reverse());
+});
+
+
+</script>
+{% endblock %}

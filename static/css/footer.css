@@ -1,0 +1,131 @@
+.footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 50px 20px 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Footer Heading */
+.footer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* heading left, line right */
+  max-width: 1200px;
+  margin: 0 auto 40px; /* center in container, add spacing */
+}
+
+.footer-heading h2 {
+  font-size: 35px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.footer-line {
+  flex: 1;
+  height: 2px;
+  background: #333;
+  margin-left: 15px;
+}
+
+
+.footer-column {
+  padding: 20px;
+  border-right: 1px solid #333;
+}
+
+.footer-column:last-child {
+  border-right: none; /* remove last border */
+}
+
+
+
+.footer-column h3 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.footer-column h3 i {
+  margin-right: 8px;
+  color: #ffffff;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: gray;
+}
+
+.footer-column ul li a {
+  color: gray;
+  text-decoration: none;
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+
+
+.footer-column ul li a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+/* Bottom */
+.footer-bottom {
+  margin-top: 40px;
+}
+
+.footer-bottom p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: gray;
+}
+
+.footer-bottom p i {
+  margin-right: 8px;
+  color: gray;
+}
+
+.footer-apps {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-apps img {
+  height: 42px;
+  transition: transform 0.3s;
+}
+
+.footer-apps img:hover {
+  transform: scale(1.08);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    min-width: 100%;
+  }
+}

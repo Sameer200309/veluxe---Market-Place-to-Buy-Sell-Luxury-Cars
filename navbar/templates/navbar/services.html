@@ -1,0 +1,196 @@
+{% extends "base.html" %} 
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/Services.css' %}" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="banner fade-in-section">
+      {% if banner %}
+      <div
+        class="banner-bg"
+        style="background-image: url('{{ banner.background_image.url }}');"
+      ></div>
+      {% endif %}
+      
+      <div class="banner-text">
+        <div class="breadcrumb">
+          <a href="/">Home</a> >
+          <span>{{ category|default:"Services" }}</span>
+        </div>
+        <h1>Top Luxury<strong> Cars <br> Services In India.</strong></h1>
+        <p>If your heart races at the sight of a sleek chassis or the purr of <br> a finely-tuned engine, then buckle up, because you're in for a <br> wild ride!</p>
+      </div>
+    </section>
+
+
+<!-- Features -->
+<section class="features">
+  <div class="features-row">
+    {% for f in features %}
+      <div class="feature">
+        <img src="{{ f.icon.url }}" alt="{{ f.title }}">
+        <div class="feature-text">
+          <span>{{ f.title }}</span>
+          <strong>{{ f.description }}</strong>
+        </div>
+      </div>
+      {% if not forloop.last %}
+        <div class="divider"></div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- Why We Exist -->
+<section class="why-we-exist fade-in-section">
+  <div class="container">
+
+    <!-- Left content -->
+    <div class="left">
+      <div class="eyebrow">Why We <strong>Exist </strong></div>
+
+      <!-- Big headline -->
+      <h2>
+        Veluxe Drive has firmly <br> established itself as the <br> preeminent provider 
+        <strong>of luxury <br>car sales and services in <br> India.</strong>
+      </h2>
+
+      <!-- Paragraphs -->
+      <p class="subtitle">
+        At Veluxe Drive, we strive to provide the quickest and most hassle free car selling 
+        service available. Getting a great deal on the client’s vehicle can often 
+        be tricky to do by themselves, here the BBT Squad comes into picture and 
+        connects us to value their vehicle based on its condition and current market value.
+      </p>
+
+      <p class="subtitle">
+        You can grow with us by expanding your existing freelance and agency 
+        relationships by working across PAN India, furthermore to improve 
+        accessibility one can firm their presence on various social media 
+        platforms on behalf of us. Our target is to simplify processing to succeed.
+      </p>
+
+      <!-- Button -->
+      <a href="#" class="btn">Know More</a>
+    </div>
+
+    <!-- Right content (cards) -->
+    <div class="right">
+      {% for i in why_exist.items.all %}
+        <div class="item">
+          <img src="{{ i.icon.url }}" alt="{{ i.title }}">
+          <div class="text">
+            <h4>{{ i.title }}</h4>
+            <p>{{ i.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+<!-- How It Works -->
+<section class="how-it-works fade-in-section">
+  <h3 class="mini-title"><strong>How It Works</strong></h3>
+  <h2 class="main-title">A Process Designed For Perfection</h2>
+  <p class="subtitle">Our customization process begins with you<br>specifying your requirements.</p>
+
+  <div class="steps">
+    {% for step in how_it_works %}
+      <div class="step" data-step="0{{ forloop.counter }}">
+        <img src="{{ step.icon.url }}" alt="{{ step.title }}">
+        <h4>{{ step.title }}</h4>
+        <p>{{ step.description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- Workshop Gallery -->
+<section class="gallery fade-in-section">
+  <h2>Workshop <strong>Gallery</strong></h2>
+  <p>{{ gallery.description }}</p>
+  <div class="carousel">
+    <div class="carousel-track">
+      {% for img in gallery.images.all %}
+        <img src="{{ img.image.url }}" alt="Gallery image">
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- One Stop Shop -->
+<section class="one-stop fade-in-section">
+  <h2 class="main-title">We are one stop <strong>shop for many luxury</strong></h2>
+  <p class="subtitle">{{ one_stop.description }}</p>
+
+  <div class="logos">
+    {% for logo in one_stop.logos.all %}
+      <div class="logo-box">
+        <img src="{{ logo.logo.url }}" alt="Brand Logo">
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="main-image">
+    <img src="{{ one_stop.image.url }}" alt="Main Image">
+  </div>
+
+</section>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const track = document.querySelector(".carousel-track");
+    const slides = document.querySelectorAll(".carousel-track img");
+    let index = 0;
+
+    function showSlide() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      index = (index + 1) % slides.length; // loop
+    }
+
+    // show first image immediately
+    showSlide();
+    // change every 3 seconds
+    setInterval(showSlide, 3000);
+  });
+</script>
+
+
+
+
+
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll(".fade-in-section").forEach((section) => {
+    gsap.fromTo(
+      section,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  });
+</script>
+
+{% endblock %}

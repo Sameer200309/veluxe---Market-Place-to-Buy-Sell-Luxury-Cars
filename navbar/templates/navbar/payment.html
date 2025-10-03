@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/payment.css' %}" />
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+{% endblock %}
+
+{% block content %}
+<div class="payment">
+
+  <!-- LEFT SIDE: Car Card -->
+  <div class="payment-car-card">
+    <div class="car-image">
+      <img src="{{ car.images.first.image.url }}" alt="{{ car.name }}">
+    </div>
+
+    <div class="car-reg">Reg. Year : {{ car.reg_year }}</div>
+    <h2 class="car-title">{{ car.name }}</h2>
+    <div class="car-price">₹ {{ car.price|intcomma }}</div>
+
+    <div class="car-details">
+      <div><i class="fa-solid fa-road"></i> <span style="color: #fff;">{{ car.kilometers_driven }} km</span></div>
+      <div><i class="fa-solid fa-gas-pump"></i> <span style="color: #fff;">{{ car.fuel_type }}</span></div>
+      <div><i class="fa-solid fa-map-marker-alt"></i><span style="color: #fff;">{{ car.registration_state }}</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE: Payment Options -->
+  <div class="payment-options">
+    <h1>Reserve Your <span>Own Luxury</span></h1>
+    <p class="subtitle">Brand Trusted by the Elites</p>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+  <div>
+    <i class="fa-regular fa-user"></i>
+    <span>
+      <span class="title">10000+ Satisfied</span>
+      <span class="highlight">Customers</span>
+    </span>
+  </div>
+  <div>
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    <span>
+      <span class="title">151 Quality</span>
+      <span class="highlight">Checkpoints</span>
+    </span>
+  </div>
+  <div>
+    <i class="fa-solid fa-car"></i>
+    <span>
+      <span class="title">30 Luxury</span>
+      <span class="highlight">Car Brands</span>
+    </span>
+  </div>
+  <div>
+    <i class="fa-solid fa-wrench"></i>
+    <span>
+      <span class="title">100% Payment</span>
+      <span class="highlight">Secured</span>
+    </span>
+  </div>
+</div>
+
+
+    <p class="reserve-text"><strong>Please select how you'd like to reserve your car.</strong></p>
+
+    <!-- Payment Options -->
+    <div class="payment-buttons">
+  <button class="reserve-btn active" data-option="50k">Pay 50 Thousand & Reserve Car for 24 hrs</button>
+  <button class="reserve-btn" data-option="1lac">Pay 1 Lacs & Get Confirm Booking</button>
+</div>
+
+<!-- Final Reserve Button Form -->
+<form id="razorpayForm" method="post" action="{% url 'create_razorpay_order' %}">
+  {% csrf_token %}
+  <input type="hidden" name="payment_option" id="selectedOptionInput" value="50k">
+  
+  <!-- Pass Car Name -->
+  <input type="hidden" name="car_name" value="{{ car.name }}">
+  
+  <!-- Pass Buyer Email -->
+  <input type="hidden" name="buyer_email" value="{{ request.user.email }}">
+  
+  <button class="final-btn" type="submit">Reserve This Car</button>
+</form>
+
+
+
+
+  </div>
+
+</div>
+<script>
+  const reserveButtons = document.querySelectorAll('.reserve-btn');
+  const selectedOptionInput = document.getElementById('selectedOptionInput');
+
+  let selectedOption = "1-lac"; // Default selected option
+
+  // Handle option selection
+ reserveButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      reserveButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedOptionInput.value = btn.getAttribute('data-option');
+    });
+  });
+
+  // Handle Reserve This Car button click
+  finalBtn.addEventListener('click', () => {
+    switch (selectedOption) {
+      case '1-lac':
+        alert("You selected: Pay 1 Lacs & Reserve Car for 24 hrs");
+        // window.location.href = "/pay-1lac/";
+        break;
+      case '10-percent':
+        alert("You selected: 10% Booking (Coming Soon)");
+        // window.location.href = "/pay-10percent/";
+        break;
+      case '100-percent':
+        alert("You selected: 100% Payment (Coming Soon)");
+        // window.location.href = "/pay-100percent/";
+        break;
+      default:
+        alert("Please select a valid option.");
+    }
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Receipt</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .receipt { border: 1px solid #ccc; display: inline-block; padding: 30px; border-radius: 10px; }
+        h2 { color: green; }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <h2>Payment Successful ✅</h2>
+        <p><strong>Car Name:</strong> {{ car_name }}</p>
+        <p><strong>Amount Paid:</strong> ₹{{ amount }}</p>
+        <p><strong>Buyer Email:</strong> {{ buyer_email }}</p>
+        <p><strong>Razorpay Payment ID:</strong> {{ payment_id }}</p>
+    </div>
+</body>
+</html>

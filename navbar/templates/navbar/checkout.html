@@ -1,0 +1,62 @@
+<!-- Loader -->
+<div id="loader" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+     background:rgba(0,0,0,0.7); z-index:1000; text-align:center; color:white; font-size:24px; padding-top:20%;">
+  Processing Payment...
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "name": "Veluxe Drive",
+    "description": "Car Reservation",
+    "order_id": "{{ order_id }}",
+    "handler": function (response) {
+      // Show loader
+      document.getElementById('loader').style.display = 'block';
+
+      // On successful payment, send AJAX POST to Django to verify & email
+      fetch("{% url 'payment_success' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": "{{ csrf_token }}",
+        },
+        body: JSON.stringify({
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_signature: response.razorpay_signature,
+          order_id: "{{ order_id }}",
+          car_name: "{{ car_name }}",
+          amount: "{{ amount }}",
+          buyer_email: "{{ request.user.email }}"
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        // Hide loader
+        document.getElementById('loader').style.display = 'none';
+
+        if (data.status === "success") {
+          window.location.href = "/";
+        } else {
+          alert("Payment verification failed, please contact support.");
+        }
+      })
+      .catch(() => {
+        document.getElementById('loader').style.display = 'none';
+        alert("Server error, please contact support.");
+      });
+    },
+    "theme": {
+      "color": "#000"
+    }
+  };
+  var rzp = new Razorpay(options);
+  rzp.open();
+</script>
+
+
+

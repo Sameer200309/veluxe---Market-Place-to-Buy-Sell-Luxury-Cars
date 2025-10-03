@@ -1,0 +1,74 @@
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+{% endblock %}
+
+{% block content %}
+<footer class="footer">
+
+  <!-- Footer Heading -->
+<div class="footer-heading">
+  <h2>Veluxe Drive</h2>
+  <div class="footer-line"></div>
+</div>
+
+  <div class="footer-container">
+
+    <!-- Veluxe World -->
+    <div class="footer-column">
+      <h3> Veluxe World</h3>
+      <ul>
+        <li><a href="{% url 'home' %}"> Home</a></li>
+        <li><a href="{% url 'collection' %}"> Explore Collection</a></li>
+        <li><a href="{% url 'about' %}"> Sell Your Car</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Brands -->
+    <div class="footer-column">
+      <h3>Brands</h3>
+      <ul>
+        <li><a href="{% url 'collection_by_category' 'BMW' %}">BMW</a></li>
+<li><a href="{% url 'collection_by_category' 'Ferrari' %}">Ferrari</a></li>
+<li><a href="{% url 'collection_by_category' 'McLaren' %}">McLaren</a></li>
+<li><a href="{% url 'collection_by_category' 'Rolls Royce' %}">Rolls Royce</a></li>
+<li><a href="{% url 'collection_by_category' 'Lamborghini' %}">Lamborghini</a></li>
+
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-column">
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="tel:+919999999999">Buy Car: +91 9999999999</a></li>
+        <li><a href="tel:+919999999998">Sell Car: +91 9999999998</a></li>
+        <li><a href="tel:+919999999997">Services: +91 9999999997</a></li>
+      </ul>
+    </div>
+
+    <!-- Showrooms -->
+    <div class="footer-column">
+      <h3>Our Showrooms</h3>
+      <ul>
+        <li> Delhi - NCR</li>
+        <li> Mumbai</li>
+        <li> Hyderabad</li>
+        <li> Ahmedabad</li>
+        <li> Bengaluru</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- App Download -->
+  <div class="footer-bottom">
+    <p><i class="fa-solid fa-download"></i> Download Veluxe App!</p>
+    <div class="footer-apps">
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+      <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"></a>
+    </div>
+  </div>
+</footer>
+{% endblock %}

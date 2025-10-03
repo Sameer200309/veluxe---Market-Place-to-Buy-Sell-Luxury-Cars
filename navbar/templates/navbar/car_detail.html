@@ -1,0 +1,591 @@
+{% extends "base.html" %} {% load static %}
+{% load humanize %}
+ {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/detail.css' %}" />
+<!-- Bootstrap 5 CDN -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+  
+/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+{% endblock %} {% block content %}
+<div class="carousel-container">
+  <div class="carousel-wrapper" id="carousel">
+    {% for img in car.images.all %}
+    <div class="carousel-slide">
+      <img src="{{ img.image.url }}" alt="Car image" />
+    </div>
+    {% endfor %}
+  </div>
+
+  <button id="prevBtn" class="carousel-btn">&#10094;</button>
+  <button id="nextBtn" class="carousel-btn">&#10095;</button>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const carousel = document.getElementById("carousel");
+    const container = document.querySelector(".carousel-container");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
+    if (slides.length < 1) return;
+
+    // Clone first + last for infinite effect (do this once)
+    const firstClone = slides[0].cloneNode(true);
+    const lastClone = slides[slides.length - 1].cloneNode(true);
+    firstClone.id = "first-clone";
+    lastClone.id = "last-clone";
+    carousel.appendChild(firstClone);
+    carousel.insertBefore(lastClone, carousel.firstChild);
+
+    // re-query slides (now includes clones)
+    slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
+
+    let index = 1; // start at real first (because we prepended lastClone)
+    let slideWidth = 0,
+      gap = 0,
+      containerWidth = 0,
+      centerOffset = 0;
+    let isMoving = false;
+
+    function computeSizes() {
+      // recalc sizes (works after images load and on resize)
+      slideWidth = slides[0].getBoundingClientRect().width;
+      containerWidth = container.clientWidth;
+
+      // get gap (flex gap). Fallback to margin if gap not available.
+      const style = window.getComputedStyle(carousel);
+      gap = parseFloat(style.gap || 0);
+      if (!gap) {
+        // fallback: compute gap from second slide's margin-left + margin-right (works if you used margins)
+        if (slides[1]) {
+          const s = window.getComputedStyle(slides[1]);
+          gap =
+            (parseFloat(s.marginLeft) || 0) + (parseFloat(s.marginRight) || 0);
+        } else gap = 0;
+      }
+
+      // how much to shift so active slide is centered
+      centerOffset = (containerWidth - slideWidth) / 2;
+    }
+
+    function setPosition(i, animate = true) {
+      if (animate) carousel.style.transition = "transform 0.5s ease-in-out";
+      else carousel.style.transition = "none";
+      const translateX = i * (slideWidth + gap) - centerOffset;
+      carousel.style.transform = `translateX(${-translateX}px)`;
+    }
+
+    // initial compute after images load (use window.load) and a fallback small timeout
+    function init() {
+      computeSizes();
+      // set initial position to the real first slide
+      setPosition(index, false);
+    }
+
+    // Move handlers
+    function moveNext() {
+      if (isMoving) return;
+      isMoving = true;
+      index++;
+      setPosition(index, true);
+    }
+    function movePrev() {
+      if (isMoving) return;
+      isMoving = true;
+      index--;
+      setPosition(index, true);
+    }
+
+    // Transition end -> handle clones reset
+    carousel.addEventListener("transitionend", () => {
+      // re-query slides in case DOM changed
+      slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
+
+      if (slides[index].id === "first-clone") {
+        // we moved onto the clone of first -> jump to real first (index = 1)
+        index = 1;
+        setPosition(index, false);
+      } else if (slides[index].id === "last-clone") {
+        // we moved onto the clone of last -> jump to real last (index = slides.length - 2)
+        index = slides.length - 2;
+        setPosition(index, false);
+      }
+      // allow next move
+      // small timeout to avoid misfires if browser batches events
+      setTimeout(() => {
+        isMoving = false;
+      }, 20);
+    });
+
+    // Controls
+    nextBtn.addEventListener("click", moveNext);
+    prevBtn.addEventListener("click", movePrev);
+
+    // recompute on resize / load
+    window.addEventListener("resize", () => {
+      computeSizes();
+      setPosition(index, false);
+    });
+
+    // ensure correct sizes after images load
+    window.addEventListener("load", init);
+    // fallback if load already fired or images are cached
+    setTimeout(init, 50);
+  });
+</script>
+
+<!-- Car Info Card -->
+<div class="car-info">
+  <div class="car-row">
+    <!-- LEFT SIDE -->
+    <div class="car-left">
+      <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <span class="separator">></span>
+        <a href="{% url 'collection' %}">{{ category|default:"Collections" }}</a>
+        <span class="separator">></span>
+        <span>{{ car.name }}</span>
+      </div>
+      <span class="car-badge">Reg. Year : {{ car.reg_year }}</span>
+      <h2 class="car-title">{{ car.name }}</h2>
+      <p class="car-price">₹{{ car.price|intcomma }}</p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="car-right">
+      <div class="car-detail">
+        <div class="car-detail-inline">
+          <i class="fa-solid fa-location-arrow detail-icon"></i>
+          <p class="label">Kilometers Driven</p>
+          <p class="value">{{ car.kilometers_driven }}</p>
+        </div>
+        <div class="car-detail-inline">
+          <i class="fa-solid fa-gas-pump detail-icon"></i>
+          <p class="label">Fuel / Gas Type</p>
+          <p class="value">{{ car.fuel_type }}</p>
+        </div>
+        <div class="car-detail-inline">
+          <i class="fa-solid fa-building detail-icon"></i>
+          <p class="label">Registration State</p>
+          <p class="value">{{ car.registration_state }}</p>
+        </div>
+      </div>
+
+      {% if car.is_sold %}
+      <!-- SOLD OUT MESSAGE -->
+      <div class="sold-message">
+        <span class="mess">Sorry! This Car is Sold</span>
+        <p>Still want to know more?</p>
+        <button class="call-btn"
+          onclick="window.open('https://wa.me/919372661033', '_blank')">
+          <i class="fa-solid fa-phone"></i> Request A Call Back
+        </button>
+        <a href="https://wa.me/9372661033" target="_blank" class="whatsapp-btn"></a>
+      </div>
+
+      {% else %}
+      <!-- Normal buttons -->
+     <div class="car-buttons">
+  <button class="btn-outline" id="emiBtn">
+    <i class="fa-solid fa-percent"></i> EMI Calculator
+  </button>
+</div>
+<script>
+  document.getElementById("emiBtn").addEventListener("click", () => {
+    const emiSection = document.getElementById("emi");
+    emiSection.scrollIntoView({ behavior: "smooth" });
+  });
+</script>
+
+
+      {% if user.is_authenticated %}
+      <!-- Reserve for logged in users -->
+      <a href="{% url 'payment_page' car.id %}" class="btn-black">
+        <i class="fa-solid fa-car"></i>
+        <span>Reserve <br> Car</span>
+      </a>
+      {% else %}
+      <!-- Login prompt for guests -->
+      <a href="{% url 'login' %}?next={% url 'car_detail' car.id %}" class="btn-black">
+        <i class="fa-solid fa-lock"></i>
+        <span>Login <br> to Reserve</span>
+      </a>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="car-summary">
+  <h3>Car Summary</h3>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <img
+        src="{% static 'car/calender-icon-new.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Manufacturing Year</span>
+      <span class="value">{{ car.manufacturing_year }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/cartype-icon-new.png' %}"
+        style="width: 45px; height: 30px"
+        class="icon-white"
+        alt=""
+      />
+      <span class="label">Vehicle Type</span>
+      <span class="value">{{ car.vehicle_type }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/engine-icon-new.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Engine</span>
+      <span class="value">{{ car.engine }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/transmission-new.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Transmission</span>
+      <span class="value">{{ car.transmission }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/profile-men-icon-new.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Ownership</span>
+      <span class="value">{{ car.ownership }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/exterior-color.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Exterior Color</span>
+      <span class="value">{{ car.exterior_color }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/peaktorque-icon.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Peak Torque</span>
+      <span class="value">{{ car.peak_torque }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/peakpower-icon.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Peak Power</span>
+      <span class="value">{{ car.peak_power }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img src="{% static 'car/doors.png' %}" class="icon-white" alt="" />
+
+      <span class="label">Doors</span>
+      <span class="value">{{ car.doors }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/wheeldrive-icon-new.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Drive</span>
+      <span class="value">{{ car.drive }}</span>
+    </div>
+
+    <div class="summary-item">
+      <img
+        src="{% static 'car/seating-capacity.png' %}"
+        class="icon-white"
+        alt=""
+      />
+
+      <span class="label">Seating Capacity</span>
+      <span class="value">{{ car.seating_capacity }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Full Specification -->
+<div class="new">
+  <h3 class="title">Full Specification</h3>
+  <div class="accordion">
+    {% regroup car.specifications.all by category as spec_list %}
+    {% for category in spec_list %}
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <div class="left">
+            <span>{{ category.grouper }}</span>
+          </div>
+          <div class="arrow">&#9654;</div>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            {% for spec in category.list %}
+              <li><strong>{{ spec.label }}:</strong> <span class="ans">{{ spec.value }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const items = document.querySelectorAll(".accordion-item");
+
+  items.forEach(item => {
+    const header = item.querySelector(".accordion-header");
+
+    header.addEventListener("click", () => {
+      // Toggle current
+      item.classList.toggle("active");
+      const body = item.querySelector(".accordion-body");
+      body.style.display = item.classList.contains("active") ? "block" : "none";
+
+      // Close others
+      items.forEach(other => {
+        if (other !== item) {
+          other.classList.remove("active");
+          other.querySelector(".accordion-body").style.display = "none";
+        }
+      });
+    });
+  });
+});
+</script>
+
+
+
+<div class="related-cars-section">
+  <h3 class="related-cars-title">Related Cars</h3>
+
+  <div class="related-cars-grid">
+    {% for car in related_cars %}
+    <div class="related-car-card">
+      <div class="related-car-image">
+        <a href="{% url 'car_detail' car.id %}">
+          <img src="{{ car.images.first.image.url }}" alt="{{ car.name }}" />
+        </a>
+        <!-- BOOKED / SOLD BADGES -->
+      {% if car.is_sold %}
+        <span class="badge sold">SOLD</span>
+      {% elif car.is_booked %}
+        <span class="badge booked">BOOKED</span>
+      {% endif %}
+      </div>
+
+      <div class="related-car-info">
+        <div class="related-car-reg-year">Reg. Year: {{ car.reg_year|default:"None" }}</div>
+
+        <h2 class="related-car-title">{{ car.name }}</h2>
+        <div class="related-car-price">₹ {{ car.price|intcomma|default:"None" }}</div>
+
+        <div class="related-car-details">
+          <div class="related-car-detail">
+            <i class="fa-solid fa-road"></i>
+            <span>{{ car.kilometers_driven|default:"None" }} km</span>
+          </div>
+          <div class="related-car-detail">
+            <i class="fa-solid fa-gas-pump"></i>
+            <span>{{ car.fuel_type|default:"None" }}</span>
+          </div>
+          <div class="related-car-detail">
+            <i class="fa-solid fa-map-marker-alt"></i>
+            <span>{{ car.registration_state|default:"None" }}</span>
+          </div>
+        </div>
+
+        <div class="related-car-actions">
+          <button class="related-call-btn">
+            <i class="fa-solid fa-phone"></i> Request A Call Back
+          </button>
+          <a
+            href="https://wa.me/91XXXXXXXXXX"
+            target="_blank"
+            class="related-whatsapp-btn"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No related cars found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Finance Section -->
+<div id="emi" style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #000; padding: 40px;">
+
+  <!-- Container -->
+  <div style="display: flex; width: 100%; max-width: 1400px; gap: 40px;">
+
+    <!-- Left: Car Image (65%) -->
+    <div style="flex: 65%; display: flex; justify-content: center; align-items: center;">
+      <a href="/navbar/car/{{ car.id }}/">
+        <img src="{{ car.image.url }}" alt="{{ car.name }}"
+             style="width: 100%; max-width: 800px; border-radius: 10px;margin: 0 0 0px 0;" />
+      </a>
+    </div>
+
+    <!-- Right: Finance Panel (35%) -->
+    <div style="flex: 35%; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 20px;">
+
+      <h1 style="font-size: 36px; font-weight: 200; line-height: 1.2; margin-bottom: 10px; text-align: center;">
+        Get Your Ride<br><strong>Financed Today!</strong>
+      </h1>
+      <p style="color: #999; font-size: 16px; margin-bottom: 30px; text-align: center;">
+        Easy and hassle free EMI options available.
+      </p>
+
+      <!-- EMI Box -->
+      <div style="border: 1px solid #444; padding: 4px 10px; border-radius: 6px; display: inline-block; margin: 0 auto 20px;">
+  <p style="margin: 0; font-size: 12px; color: #888; text-align: center;">EMI Starts @</p>
+  <p id="emi-display" style="font-size: 16px; font-weight: 600; color: #fff; text-align: center;">₹49,931/- Per Month</p>
+</div>
+
+
+
+     <!-- Down Payment Slider -->
+<div style="margin-bottom: 20px;">
+  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+    <label for="downPayment" style="font-size: 13px; color: #ccc;">Down Payment</label>
+    <span id="downPaymentValue" style="font-size: 13px; color: #ccc;">₹0</span>
+  </div>
+  <input type="range" id="downPayment" min="0" max="{{ car.price }}" step="100000" value="0"
+         onchange="calculateEMI()" style="width: 100%; accent-color: rgb(255, 0, 0); height: 4px;" />
+  <div style="display: flex; justify-content: space-between; font-size: 10px; color: #777; margin-top: 3px;">
+    <span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span>
+    <span>60%</span><span>70%</span><span>80%</span><span>90%</span><span>100%</span>
+  </div>
+</div>
+
+<!-- Interest Rate -->
+<div style="margin-bottom: 20px;">
+  <label for="interestRate" style="font-size: 13px; color: #ccc;">Annual Interest Rate (%)</label>
+  <input type="range" id="interestRate" min="1" max="15" step="0.1" value="10"
+         onchange="calculateEMI()" style="width: 100%; accent-color:  rgb(255, 0, 0); height: 4px;" />
+  <div style="text-align: right; font-size: 12px; color: #888;">
+    <span id="interestRateValue">10%</span>
+  </div>
+</div>
+
+<!-- Loan Term -->
+<div style="margin-bottom: 20px;">
+  <label for="loanTerm" style="font-size: 13px; color: #ccc;">Term/Period (Months)</label>
+  <input type="range" id="loanTerm" min="12" max="84" step="12" value="60"
+         onchange="calculateEMI()" style="width: 100%; accent-color:  rgb(255, 0, 0); height: 4px;" />
+  <div style="text-align: right; font-size: 12px; color: #888;">
+    <span id="loanTermValue">60 months</span>
+  </div>
+</div>
+
+
+      
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+  const carPrice = {{ car.price }};
+
+  function calculateEMI() {
+    const downPayment = parseInt(document.getElementById('downPayment').value);
+    const interestRate = parseFloat(document.getElementById('interestRate').value);
+    const loanTerm = parseInt(document.getElementById('loanTerm').value);
+
+    // Update Display Values
+    document.getElementById('downPaymentValue').innerText = `₹${downPayment.toLocaleString()}`;
+    document.getElementById('interestRateValue').innerText = `${interestRate}%`;
+    document.getElementById('loanTermValue').innerText = `${loanTerm} months`;
+
+    // Calculate Loan Amount
+    const principal = carPrice - downPayment;
+    const monthlyRate = interestRate / 12 / 100;
+
+    // EMI Formula
+    const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, loanTerm)) /
+                (Math.pow(1 + monthlyRate, loanTerm) - 1);
+
+    document.getElementById('emi-display').innerText = `₹${Math.round(emi).toLocaleString()}/- Per Month`;
+  }
+
+  // Initial Calculation
+  window.onload = calculateEMI;
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animate car-summary section and below
+    gsap.utils.toArray([
+      ".car-summary", 
+      ".new", 
+      ".related-cars-section", 
+      "#emi"
+    ]).forEach(section => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 1.8,
+        ease: "power2.out",
+      });
+    });
+  });
+</script>
+
+{% endblock %}

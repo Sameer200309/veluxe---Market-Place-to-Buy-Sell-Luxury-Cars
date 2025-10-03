@@ -1,0 +1,1129 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %} 
+{% block extra_css %}
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+{% endblock %}
+
+
+{% block content %}
+<div class="hero fade-in-section">
+  {% if banner %}
+  <!-- Fullscreen Background Image -->
+  <div class="background-image">
+    <img src="{{ banner.image.url }}" alt="Hero Banner" />
+  </div>
+
+   <!-- Overlay Center Text -->
+  <div class="overlay ">
+    <p style="font-size: 15px; font-weight: 300;color: grey;">Welcome to the Dream Destination for Supercar Lovers.</p>
+    <h1>
+      <span style="font-weight: 500">Super Cars</span>
+      <span style="font-weight:200">For Super Stars</span>
+    </h1>
+
+     <!-- 🔍 Search Form -->
+  <form action="{% url 'car_search' %}" method="get" class="search-box">
+  <i class="fa fa-search search-icon"></i>
+  <input 
+    type="text" 
+    name="q" 
+    placeholder="Search Your Dream Car Here..." 
+    required 
+  />
+
+</form>
+
+  </div> 
+
+  {% else %}
+  <div class="overlay">
+    <h1>No banner available</h1>
+  </div>
+  {% endif %}
+</div>
+
+
+<!-- Recently Parked -->
+<section style="padding: 30px 0 20px 0;">
+<div class="section-heading fade-in-section">
+  <h2>Recently Parked</h2>
+  <hr>
+</div>
+
+
+  <div class="grid fade-in-section">
+    {% for car in latest_cars %}
+    <div class="car-card">
+      <div class="car-image">
+        <a href="{% url 'car_detail' car.id %}">
+          <img src="{{ car.image.url }}" alt="{{ car.name }}">
+        </a>
+
+        {% if car.is_sold %}
+          <span class="badge booked">SOLD</span>
+        {% elif car.is_booked %}
+          <span class="badge booked">BOOKED</span>
+        {% endif %}
+      </div>
+
+      <div class="car-info">
+        <div class="reg-year">Reg. Year: {{ car.reg_year|default:"N/A" }}</div>
+
+        <h2 class="car-title">{{ car.name }}</h2>
+        <div class="car-price">₹ {{ car.price|intcomma }}</div>
+
+        <div class="car-details">
+          <div class="detail">
+            <i class="fa-solid fa-road"></i>
+            <span>{{ car.kilometers_driven|default:"N/A" }} km</span>
+          </div>
+          <div class="detail">
+            <i class="fa-solid fa-gas-pump"></i>
+            <span>{{ car.fuel_type|default:"N/A" }}</span>
+          </div>
+          <div class="detail">
+            <i class="fa-solid fa-map-marker-alt"></i>
+            <span>{{ car.registration_state|default:"N/A" }}</span>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="load-more-container">
+    <a href="{% url 'collection' %}">
+      <button id="load-more-btn">View All Cars</button>
+    </a>
+  </div>
+</section>
+
+<section class="showroom-section fade-in-section">
+  <div class="section-heading">
+    <h2>Our Showrooms</h2>
+    <hr>
+  </div>
+
+  <p class="showroom-description">
+    Our mission is to redefine the global automotive landscape by <br> setting new standards of innovation and impact.
+    Feel free to visit our <br> showrooms and explore our fascinating collection of supercars, and <br> stay tuned as we gear
+    up to expand even more!
+  </p>
+  
+  <div class="container">
+  <div class="showroom-grid">
+    <ul class="showroom-list">
+  <li>
+    <span class="city-code">DEL</span>
+    <span class="address">Gurgaon, Sector 37</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Gurgaon+Sector+37" target="_blank" rel="noopener noreferrer" aria-label="Open Gurgaon Sector 37 on Google Maps">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </li>
+  <li>
+    <span class="city-code">BOM</span>
+    <span class="address">Mumbai, Andheri East</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Mumbai+Andheri+East" target="_blank" rel="noopener noreferrer" aria-label="Open Mumbai Andheri East on Google Maps">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </li>
+  <li>
+    <span class="city-code">HYD</span>
+    <span class="address">Hyderabad, Banjara Hills</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Hyderabad+Banjara+Hills" target="_blank" rel="noopener noreferrer" aria-label="Open Hyderabad Banjara Hills on Google Maps">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </li>
+  <li>
+    <span class="city-code">AMD</span>
+    <span class="address">Gujarat, Ahmedabad</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Gujarat+Ahmedabad" target="_blank" rel="noopener noreferrer" aria-label="Open Gujarat Ahmedabad on Google Maps">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </li>
+  <li>
+    <span class="city-code">BLR</span>
+    <span class="address">Bengaluru, Residency Road</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Bengaluru+Residency+Road" target="_blank" rel="noopener noreferrer" aria-label="Open Bengaluru Residency Road on Google Maps">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </li>
+</ul>
+
+
+    <!-- Decorative Number -->
+    <div class="section-number-slide" data-target="5">
+    <span class="static-digit">0</span>
+    <div class="sliding-digit-container">
+    <div class="sliding-track">
+      <span>0</span>
+      <span>1</span>
+      <span>2</span>
+      <span>3</span>
+      <span>4</span>
+      <span>5</span>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+
+
+<section class="sell-section fade-in-section">
+  <div class="section-heading">
+    <h2>Planning to sell?</h2>
+    <div class="heading-line"></div>
+  </div>
+
+  <!-- Infinite Horizontal Scrolling Background -->
+  <div class="scroll-bg">
+    <div class="scroll-line">
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+    </div>
+    <div class="scroll-line">
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+      <span><i class="fas fa-stopwatch"></i> MINUTES</span>
+    </div>
+  </div>
+
+  <!-- Center Content -->
+  <div id="sectionToWatch" class="center-content">
+    <img src="{% static 'car/sell-desktop.png' %}" alt="Car Image" class="car-img">
+    <h1 id="changingNumber">12</h1>
+  </div>
+
+  <!-- Bottom Text -->
+  <p class="description">
+    Accelerate your selling journey with our <br>
+    <strong>29-minute car-selling magic!</strong> Transform your car <br>
+    into cash in record time, hassle-free.
+  </p>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature-box">
+      <i class="fas fa-stopwatch"></i>
+      <p>Best Offer</p>
+      <h4>in 29 Minutes</h4>
+    </div>
+    <div class="feature-box">
+      <i class="fas fa-cogs"></i>
+      <p>Outright</p>
+      <h4>Sale</h4>
+    </div>
+    <div class="feature-box">
+      <i class="fas fa-user"></i>
+      <p>7600+ Satisfied</p>
+      <h4>Customers</h4>
+    </div>
+    <div class="feature-box">
+      <i class="fas fa-hand-sparkles"></i>
+      <p>Hassle Free</p>
+      <h4>Process</h4>
+    </div>
+  </div>
+</section>
+
+<section class="hero-section">
+  <div class="main">
+    <!-- Left: Video -->
+    <div class="hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="{% static 'car/hp-explore-video-new.webm' %}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- Right: Text + Button -->
+    <div class="hero-content">
+      <p class="small-text">LET'S KEEP IT SIMPLE.</p>
+      <h1>We are the best when it <br><strong>comes to exotic cars.</strong></h1>
+      <a href="{% url 'about'%}" class="btn">About Us</a>
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 8px 15px;
+  width: 450px;
+  margin: 20px auto;
+  color: white;
+  position: relative;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 12px;
+  color: white;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+.search-box .search-icon {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.search-box .filter-icon {
+  font-size: 16px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+
+  body {
+    margin: 0;
+    color: white;
+    background: black;
+    text-align: center;
+  font-family: "Poppins", sans-serif;
+  }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+.background-image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.2);
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  z-index: -1;
+  background: black;
+}
+
+
+
+
+  .overlay {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    margin: 15px 0;
+  }
+
+  .overlay h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ✅ Mobile View */
+@media (max-width: 768px) {
+  .overlay {
+    top: 50%;                 /* Move text lower for mobile */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.3rem 0.5rem;
+    width: 90%;               /* Fit text inside screen */
+  }
+
+  .overlay h1 {
+    font-size: 1.4rem;        /* Much smaller heading */
+    line-height: 1.5rem;
+  }
+
+  .overlay p {
+    font-size: 0.8rem !important;   /* Smaller subtitle */
+    margin-top: -321px;
+  }
+
+  .background-image img {
+    transform: translate(-50%, -50%) scale(1);
+    max-width: 100%;
+    max-height: 100%;
+    margin: -154px 0 0 0;
+   
+  }
+
+  body {
+    font-size: 14px;          /* Overall smaller font */
+  }
+}
+
+
+
+
+
+/* Cars Grid */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 30px 140px 50px;
+  padding: 0 20px;
+}
+
+.section-heading h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.section-heading hr {
+  flex: 1;
+  height: 2px;
+  background-color: #ffffff30; /* light white/gray line */
+  margin-left: 20px;
+  border: none;
+}
+
+.grid {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* ✅ exactly 3 cards in a row */
+    gap: 25px;
+
+}
+
+
+/* Car Card */
+.car-card {
+  background: #000000;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, opacity 1s ease, max-height 1s ease;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #413d3d;
+  border-radius: 12px;
+  opacity: 1;
+  max-height: 1000px; /* adjust based on card height */
+}
+
+.hidden {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+
+.car-card:hover {
+  transform: translateY(-5px);
+}
+
+.car-image {
+  position: relative;
+  text-align: center;
+  background: #000;
+}
+
+.car-image img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px; /* same for both badges */
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 5px;
+  color: rgb(255, 255, 255);
+  z-index: 10;
+}
+
+.badge.booked {
+  background-color: orange;
+}
+
+.badge.sold {
+  background-color: red;
+}
+
+
+.car-info {
+  padding: 16px;
+  text-align: center;
+}
+
+.reg-year {
+  display: inline-block;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.car-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 8px 0;
+  color: white;
+}
+
+.car-price {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 10px 0 20px;
+  color: #ffffff;
+}
+
+.car-details {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 15px;
+}
+
+.detail {
+  text-align: center;
+  font-size: 14px;
+  color: white;
+}
+
+.detail i {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.car-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.call-btn {
+  flex: 1;
+  background: #222;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.call-btn:hover{
+  background: #000000;
+  border: 1px solid #343434;
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Load More Button */
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+#load-more-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+/* CTA Banner */
+.cta {
+    background: url('/static/showroom.jpg') no-repeat center center/cover;
+    padding: 120px 20px;
+    text-align: center;
+    color: #fff;
+}
+.cta h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+.cta button {
+    background: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+
+
+
+
+/* Section Styling */
+.showroom-section {
+  padding: 0px 20px 20px;
+  color: rgb(255, 255, 255);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0;
+  color: rgb(255, 255, 255);
+  white-space: nowrap;
+}
+
+.section-heading hr {
+  flex: 1;
+  height: 2px;
+  background-color: #ffffff30;
+  margin-left: 20px;
+  border: none;
+}
+
+.showroom-description {
+  width: 100%;
+  max-width: none;
+  font-size: 30px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  color: #ddd;
+  text-align: center;     /* Center the text */
+  padding: 0 20px;        /* Padding so text doesn't touch edges */
+  box-sizing: border-box;
+  font-weight: 200;
+}
+
+
+/* Grid Layout */
+.showroom-grid {
+  display: flex;
+  justify-content:center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  
+}
+
+/* Showroom List */
+.showroom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  
+}
+
+.showroom-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid #ffffff20;
+  font-size: 16px;
+  color: #fff;
+}
+
+.city-code {
+  font-weight: 700;
+  font-size: 25px;
+  width: 50px;
+}
+
+.address {
+  flex: 1;
+  font-weight: 400;
+  color: #aaa;
+  padding: 0 150px;
+}
+
+/* Icon Style */
+.showroom-list i {
+  font-size: 16px;
+  color: white;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.showroom-list li:hover i {
+  opacity: 1;
+}
+
+.section-number-slide {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  font-size: 300px;   /* big font size */
+  font-weight: 700;
+  color: #ffffff;
+  position: absolute;
+  bottom: 30px;
+  right: 50px;
+  z-index: 10;
+  line-height: 1;
+  letter-spacing: 0.15em; /* increase spacing a bit */
+}
+
+.static-digit {
+  display: inline-block;
+  width: auto;
+   margin-right: -50px;
+  color: white;
+}
+
+/* Match container height to font size */
+.sliding-digit-container {
+  height: 300px; /* match font-size */
+  overflow: hidden;
+  position: relative;
+  line-height: 1;
+}
+
+/* Sliding track height and line-height must also match */
+.sliding-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.2s ease-in-out;
+}
+
+.sliding-track span {
+  height: 300px;         /* same as container */
+  line-height: 300px;    /* vertically center the number */
+  color: white;
+   letter-spacing: 0.05em;
+}
+
+
+.container {
+  max-width: 1200px;  /* or whatever max width you want */
+  margin: 0 auto;     /* center horizontally */
+  padding: 0 20px;    /* some horizontal padding for smaller screens */
+  position: relative; /* to keep your absolute positioned .section-number-slide relative to container */
+}
+
+
+
+
+
+
+
+/* Section Heading with line */
+.section-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px; /* spacing below heading */
+}
+
+.section-heading h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+  margin-right: 20px; /* space between text and line */
+}
+
+.heading-line {
+  flex-grow: 1; /* line takes remaining space */
+  height: 2px;
+  background-color: #ffffff30; /* line color */
+}
+
+.sell-section {
+  background: #161616;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Infinite Horizontal Scroll */
+.scroll-bg {
+  position: absolute;
+  top: 35%;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 0;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.scroll-line {
+  display: inline-block;
+  padding-right: 50px;
+  animation: scrollLeft 10s linear infinite;
+}
+
+.scroll-line span {
+  margin-right: 60px;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* move half of content for seamless loop */
+}
+
+/* Center stacked content */
+.center-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-img {
+  width: 250px;
+  display: block;
+  margin: 0 auto -100px; /* sits above number */
+  position: relative;
+  z-index: 3; /* car always on top */
+}
+
+#changingNumber {
+  font-size: 450px;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+  position: relative;
+  top: -450px;   /* move down */
+  /* top: -20px;  move up */
+}
+
+.description {
+  margin: -530px auto 0 auto;
+  max-width: 800px;
+  font-size: 30px;
+  color: #ddd;
+  z-index: 2;
+  position: relative;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.feature-box {
+  background: #121212;   /* matches dark card */
+  padding: 30px 20px;
+  border-radius: 12px;
+  width: 170px;
+  text-align: left;
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.feature-box i {
+  font-size: 28px;
+  margin-bottom: 15px;
+  display: block;
+  color: #fff;   /* icons white like in screenshot */
+}
+
+.feature-box p {
+  font-size: 16px;
+
+  color: #e5e5e5;
+  margin: 0;
+}
+
+.feature-box h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+  color: #fff;
+}
+
+
+
+.hero-section {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+.main {
+  display: flex;
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 0 0 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-video {
+  flex: 11;
+}
+
+.hero-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.hero-content {
+
+  margin-right: -50px;
+  
+}
+
+.hero-content .small-text {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: #ccc;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  font-weight: 100;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.hero-content .btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: #fff;
+  color: #000;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hero-content .btn:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .hero-content .small-text {
+    text-align: center;
+  }
+
+  .hero-content .btn {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sliders = document.querySelectorAll(".section-number-slide");
+
+    sliders.forEach(slider => {
+      const track = slider.querySelector(".sliding-track");
+      const target = parseInt(slider.getAttribute("data-target"), 10);
+      const digitHeight = slider.querySelector(".sliding-digit-container").clientHeight;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Animate sliding digits
+            const offset = -digitHeight * target;
+            track.style.transition = "transform 1.5s ease-in-out";
+            track.style.transform = `translateY(${offset}px)`;
+          } else {
+            // Reset position when out of view so it can animate again
+            track.style.transition = "none";
+            track.style.transform = `translateY(0)`;
+          }
+        });
+      }, { threshold: 0.5 });
+
+      observer.observe(slider);
+    });
+  });
+
+
+
+
+
+let numberEl = document.getElementById("changingNumber");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      let num = 12; // reset to starting number
+      let interval = setInterval(() => {
+        numberEl.textContent = num;
+        num++;
+        if (num > 29) {
+          clearInterval(interval); // stop at 29
+        }
+      }, 100); // 0.1s per number
+    }
+  });
+}, { threshold: 0.5 }); // trigger when 50% visible
+
+observer.observe(document.getElementById("sectionToWatch"));
+
+
+</script>
+
+
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll(".fade-in-section").forEach((section) => {
+    gsap.fromTo(
+      section,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+  });
+</script>
+
+
+
+
+{% endblock %}

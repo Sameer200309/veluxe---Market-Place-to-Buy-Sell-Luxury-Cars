@@ -1,0 +1,172 @@
+{% extends "base.html" %} 
+{% load static %} 
+{% load humanize %} 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/collection.css' %}" />
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+
+{% endblock %}
+{% block content %}
+<h2>
+  {% if category %} {{ category }} Cars {% else %} All Cars {% endif %}
+</h2>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="breadcrumbs">
+    <a href="/">Home</a> > <span>{{ category|default:"Collections" }}</span>
+  </div>
+  <h1>All Cars At Veluxe <strong>Luxury</strong></h1>
+  <p>
+    We strive to provide the quickest and most hassle free car selling service
+    available.
+  </p>
+</div>
+
+<hr class="divider" />
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="filters">
+    <div class="results-count">Total {{ cars|length }} Results Found</div>
+  </div>
+  <div class="sort">
+    <label>Sort by:</label>
+    <select id="sortSelect">
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+</div>
+
+<!-- Cars Grid -->
+<div class="grid" id="car-grid">
+  {% for car in cars %}
+  <div class="car-card {% if forloop.counter > 6 %}hidden{% endif %}">
+    <div class="car-image">
+      <a href="/navbar/car/{{ car.id }}/">
+        <img src="{{ car.image.url }}" alt="{{ car.name }}" />
+      </a>
+
+      <!-- BOOKED / SOLD BADGES -->
+      {% if car.is_sold %}
+        <span class="badge sold">SOLD</span>
+      {% elif car.is_booked %}
+        <span class="badge booked">BOOKED</span>
+      {% endif %}
+    </div>
+
+    <div class="car-info">
+      <div class="reg-year">Reg. Year: {{ car.reg_year|default:"None" }}</div>
+
+      <h2 class="car-title">{{ car.name }}</h2>
+      <div class="car-price">₹ {{ car.price|intcomma|default:"None" }}</div>
+
+      <div class="car-details">
+        <div class="detail">
+          <i class="fa-solid fa-road"></i>
+          <span>{{ car.kilometers_driven|default:"None" }} km</span>
+        </div>
+        <div class="detail">
+          <i class="fa-solid fa-gas-pump"></i>
+          <span>{{ car.fuel_type|default:"None" }}</span>
+        </div>
+        <div class="detail">
+          <i class="fa-solid fa-map-marker-alt"></i>
+          <span>{{ car.registration_state|default:"None" }}</span>
+        </div>
+      </div>
+
+      <div class="car-actions">
+  <!-- Phone button opens dialer -->
+  <button class="call-btn" onclick="window.location.href='tel:+919372661033'">
+    <i class="fa-solid fa-phone"></i> Request A Call Back
+  </button>
+
+  <!-- WhatsApp icon opens WhatsApp -->
+  <a href="https://wa.me/919372661033" target="_blank" class="whatsapp-btn">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+    </div>
+  </div>
+  {% empty %}
+  <p>No cars available right now.</p>
+  {% endfor %}
+</div>
+
+
+<!-- Load More -->
+<div class="load-more-container">
+  <button id="load-more-btn">Load More</button>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <p>ENHANCED CUSTOMER JOURNEY</p>
+  <h2>For Better Experience Visit <br><strong> Our Showroom</strong></h2>
+  <button><a href="{% url 'contact' %}#visit-showroom">Our Showrooms</a></button>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sortSelect = document.getElementById("sortSelect");
+    const carsGrid = document.getElementById("car-grid");
+    const loadMoreBtn = document.getElementById("load-more-btn");
+
+    // Sorting functionality
+    sortSelect.addEventListener("change", () => {
+      const cards = Array.from(carsGrid.children);
+
+      cards.sort((a, b) => {
+        const priceA = parseInt(
+          a.querySelector(".car-price").innerText.replace(/[₹,]/g, "")
+        );
+        const priceB = parseInt(
+          b.querySelector(".car-price").innerText.replace(/[₹,]/g, "")
+        );
+        return sortSelect.value === "low" ? priceA - priceB : priceB - priceA;
+      });
+
+      carsGrid.innerHTML = "";
+
+      cards.forEach((card, index) => {
+        if (index >= 6) card.classList.add("hidden");
+        else card.classList.remove("hidden");
+        carsGrid.appendChild(card);
+      });
+
+      loadMoreBtn.style.display = cards.length > 6 ? "block" : "none";
+    });
+
+    // Load More functionality
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", function () {
+        const hiddenCars = document.querySelectorAll(".car-card.hidden");
+        for (let i = 0; i < 6 && i < hiddenCars.length; i++) {
+  const card = hiddenCars[i];
+  card.classList.remove("hidden");
+  card.classList.add("fade-in");
+
+  // Remove fade-in after animation to avoid stacking effects
+  setTimeout(() => {
+    card.classList.remove("fade-in");
+  }, 600); // duration matches animation time
+}
+
+        if (document.querySelectorAll(".car-card.hidden").length === 0) {
+          loadMoreBtn.style.display = "none";
+        }
+      });
+    }
+  });
+
+
+
+</script>
+
+{% endblock %}
